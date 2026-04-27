@@ -297,6 +297,3 @@ Al iniciar la aplicación por primera vez, se cargan automáticamente **10 produ
 
 ---
 
-## Autor
-
-**Julit** — Universidad EAFIT — Noveno Semestre — Arquitectura de Software
