@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecommerce-chat-api
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DATABASE_URL=sqlite:///./data/ecommerce_chat.db
+      - ENVIRONMENT=development
+    env_file:
+      - .env
+    volumes:
+      # Volumen para persistir la base de datos SQLite entre reinicios del contenedor
+      - ./data:/app/data
+      # Volumen para desarrollo en caliente (hot reload)
+      - .:/app
+    command: uvicorn src.infrastructure.api.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  db-data:
+    driver: local
+
+networks:
+  default:
+    name: app-network
